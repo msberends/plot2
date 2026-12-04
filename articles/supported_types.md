@@ -409,4 +409,4 @@ netherlands |>
 
 The article *Maps* on the package website shows more examples, such as
 layers with
-[`add_sf()`](https://msberends.github.io/plot2/reference/add_type.md).
+[`add_sf()`](https://msberends.github.io/plot2/reference/add_sf.md).

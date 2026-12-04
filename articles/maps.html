@@ -170,14 +170,14 @@ map uses the global longitude and latitude system (EPSG:4326):</p>
 <div class="section level2">
 <h2 id="adding-layers">Adding layers<a class="anchor" aria-label="anchor" href="#adding-layers"></a>
 </h2>
-<p><code><a href="../reference/add_type.html">add_sf()</a></code> adds another layer of <code>sf</code> data to a
+<p><code><a href="../reference/add_sf.html">add_sf()</a></code> adds another layer of <code>sf</code> data to a
 map, for example to outline a selection of areas:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">northern_provinces</span> <span class="op">&lt;-</span> <span class="va">netherlands</span><span class="op">[</span><span class="va">netherlands</span><span class="op">$</span><span class="va">province</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Groningen"</span>, <span class="st">"Friesland"</span>, <span class="st">"Drenthe"</span><span class="op">)</span>, <span class="op">]</span></span>
 <span></span>
 <span><span class="va">netherlands</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/plot2.html">plot2</a></span><span class="op">(</span>datalabels <span class="op">=</span> <span class="cn">FALSE</span>, colour_fill <span class="op">=</span> <span class="st">"mako"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/add_type.html">add_sf</a></span><span class="op">(</span><span class="va">northern_provinces</span>,</span>
+<span>  <span class="fu"><a href="../reference/add_sf.html">add_sf</a></span><span class="op">(</span><span class="va">northern_provinces</span>,</span>
 <span>         colour <span class="op">=</span> <span class="st">"#F28E2B"</span>,</span>
 <span>         colour_fill <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>         linewidth <span class="op">=</span> <span class="fl">1</span>,</span>

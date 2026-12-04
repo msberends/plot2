@@ -53,6 +53,10 @@
     </div>
 
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>A <a href="https://rdrr.io/r/base/character.html" class="external-link">character</a> of length 1: <code>dec_mark()</code> returns <code>"."</code> or <code>","</code>; <code>big_mark()</code> returns <code>"."</code>, <code>","</code>, <code>" "</code> or <code>""</code>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>If the <a href="https://rdrr.io/r/base/options.html" class="external-link">option</a> <code>"plot2.decimal.mark"</code> is set, that value will be used for <code>dec_mark()</code> if it is either a comma or a full stop.</p>
 <p>At default, <code>big_mark()</code> returns a full stop if <code>dec_mark()</code> returns a comma, and a space otherwise. If the <a href="https://rdrr.io/r/base/options.html" class="external-link">option</a> <code>"plot2.big.mark"</code> is set, that value will be used if it is either a comma (<code>","</code>) or a full stop (<code>"."</code>) or a space (<code>" "</code>) or an empty character (<code>""</code>).</p>
@@ -67,8 +71,8 @@
 <span class="r-in"><span><span class="fu">big_mark</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] " "</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># you you can set options to alter behaviour:</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>plot2.decimal.mark <span class="op">=</span> <span class="st">","</span>, plot2.big.mark <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># you can set options to alter behaviour:</span></span></span>
+<span class="r-in"><span><span class="va">old_options</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>plot2.decimal.mark <span class="op">=</span> <span class="st">","</span>, plot2.big.mark <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">dec_mark</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] ","</span>
 <span class="r-in"><span><span class="fu">big_mark</span><span class="op">(</span><span class="op">)</span></span></span>
@@ -86,8 +90,8 @@
 <span class="r-in"><span><span class="fu">big_mark</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] ","</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># clean up</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>plot2.decimal.mark <span class="op">=</span> <span class="cn">NULL</span>, plot2.big.mark <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># restore the previous options</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">old_options</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

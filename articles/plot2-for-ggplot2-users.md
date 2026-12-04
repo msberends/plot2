@@ -149,7 +149,7 @@ The package also has functions to change a plot afterwards:
   [`add_errorbar()`](https://msberends.github.io/plot2/reference/add_type.md),
   [`add_smooth()`](https://msberends.github.io/plot2/reference/add_type.md)
   and
-  [`add_sf()`](https://msberends.github.io/plot2/reference/add_type.md)
+  [`add_sf()`](https://msberends.github.io/plot2/reference/add_sf.md)
   add the most common ones;
 - [`add_mapping()`](https://msberends.github.io/plot2/reference/add_mapping.md)
   adds or changes an aesthetic mapping;

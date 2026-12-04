@@ -83,7 +83,7 @@ deployed.
 
 ## Details
 
-![](figures/create_interactively.jpg)
+![](figures/create_interactively.png)
 
 The app builds a
 [`plot2()`](https://msberends.github.io/plot2/reference/plot2.md) call
@@ -130,7 +130,7 @@ timeouts and the number of processes) as for any Shiny app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (interactive()) {
 
 create_interactively()
 
@@ -141,5 +141,5 @@ create_interactively(upload_tab = TRUE)
 
 # The app object, e.g. for app.R on a server:
 app <- create_interactively(run = FALSE)
-} # }
+}
 ```

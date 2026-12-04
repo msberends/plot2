@@ -4,7 +4,7 @@
 
 - **Matthijs S. Berends**. Author, maintainer.
 
-- **Erwin E. A. Hassing**. Author, contributor.
+- **Erwin E. A. Hassing**. Author.
 
 ## Citation
 

@@ -2,6 +2,34 @@
 
 ## plot2 1.99.1
 
+- [`add_smooth()`](https://msberends.github.io/plot2/reference/add_type.md)
+  now chooses `method` and `formula` itself, as `plot2(smooth = TRUE)`
+  already did: `"loess"` with `y ~ x` if the largest group (per category
+  and facet) has fewer than 1000 values, and `"gam"` with
+  `y ~ s(x, bs = "cs")` otherwise. The `ggplot2` message about this
+  choice no longer appears when printing
+- `legend.value` in
+  [`add_line()`](https://msberends.github.io/plot2/reference/add_type.md),
+  [`add_point()`](https://msberends.github.io/plot2/reference/add_type.md),
+  [`add_col()`](https://msberends.github.io/plot2/reference/add_type.md)
+  and
+  [`add_smooth()`](https://msberends.github.io/plot2/reference/add_type.md)
+  no longer gives the false warning ‘Removed 1 row containing missing
+  values or values outside the scale range’
+- Suggested packages now require the versions that work with `ggplot2`
+  4: `patchwork` 1.3.1 or later (for back-to-back plots) and `plotly`
+  4.11.0 or later (for
+  [`as_plotly()`](https://msberends.github.io/plot2/reference/plotly.md))
+- The help pages of
+  [`add_mapping()`](https://msberends.github.io/plot2/reference/add_mapping.md),
+  [`dec_mark()`](https://msberends.github.io/plot2/reference/dec_mark.md),
+  [`get_plot_title()`](https://msberends.github.io/plot2/reference/get_plot_title.md),
+  [`euros()`](https://msberends.github.io/plot2/reference/labellers.md),
+  [`as_plotly()`](https://msberends.github.io/plot2/reference/plotly.md)
+  and
+  [`theme_minimal2()`](https://msberends.github.io/plot2/reference/theme_minimal2.md)
+  now describe their return value, and the examples restore the options
+  and graphical parameters they change
 - `plot2` now requires R 4.2.0 or later (was 4.1.0), since `ggplot2`
   imports `S7`, which requires R 4.2.0 as of version 1.0.0
 - Custom fonts (`font`) failed when a device draws the plot again after
@@ -240,7 +268,7 @@
   values (e.g. 0 to 100 for values from 12 to 87) instead of an
   undocumented heuristic; with three colours and `category.midpoint`,
   the scale is symmetric around the midpoint
-- [`add_sf()`](https://msberends.github.io/plot2/reference/add_type.md)
+- [`add_sf()`](https://msberends.github.io/plot2/reference/add_sf.md)
   now uses `datalabels.colour` for its labels, works with any name of
   the geometry column, and no longer shifts labels by default
   (`datalabels.nudge_y = 0`; the former 2500 only suited the Dutch RD
@@ -559,7 +587,7 @@
   [`add_point()`](https://msberends.github.io/plot2/reference/add_type.md),
   [`add_errorbar()`](https://msberends.github.io/plot2/reference/add_type.md),
   [`add_smooth()`](https://msberends.github.io/plot2/reference/add_type.md),
-  [`add_sf()`](https://msberends.github.io/plot2/reference/add_type.md)
+  [`add_sf()`](https://msberends.github.io/plot2/reference/add_sf.md)
   and
   [`add_mapping()`](https://msberends.github.io/plot2/reference/add_mapping.md);
   [`add_type()`](https://msberends.github.io/plot2/reference/add_type.md)
@@ -568,5 +596,4 @@
 
 ## plot2 1.0.0
 
-- Project rename from [our previous
-  iteration](https://github.com/certe-medical-epidemiology/certeplot2).
+- Project renamed from `certeplot2`, its previous iteration.

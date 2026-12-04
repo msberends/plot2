@@ -13,6 +13,12 @@ dec_mark()
 big_mark()
 ```
 
+## Value
+
+A [character](https://rdrr.io/r/base/character.html) of length 1:
+`dec_mark()` returns `"."` or `","`; `big_mark()` returns `"."`, `","`,
+`" "` or `""`.
+
 ## Details
 
 If the [option](https://rdrr.io/r/base/options.html)
@@ -35,8 +41,8 @@ dec_mark()
 big_mark()
 #> [1] " "
 
-# you you can set options to alter behaviour:
-options(plot2.decimal.mark = ",", plot2.big.mark = ".")
+# you can set options to alter behaviour:
+old_options <- options(plot2.decimal.mark = ",", plot2.big.mark = ".")
 dec_mark()
 #> [1] ","
 big_mark()
@@ -54,6 +60,6 @@ dec_mark()
 big_mark()
 #> [1] ","
 
-# clean up
-options(plot2.decimal.mark = NULL, plot2.big.mark = NULL)
+# restore the previous options
+options(old_options)
 ```

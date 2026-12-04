@@ -19,6 +19,11 @@ add_mapping(plot, ...)
   Arguments passed on to
   [`ggplot2::aes()`](https://ggplot2.tidyverse.org/reference/aes.html).
 
+## Value
+
+A [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)
+object: `plot` with the mapping updated.
+
 ## Examples
 
 ``` r

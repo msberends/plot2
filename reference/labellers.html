@@ -73,6 +73,10 @@
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>A <a href="https://rdrr.io/r/base/character.html" class="external-link">character</a> vector of the same length as <code>x</code>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The euro sign of <code>euros()</code> cannot be encoded by the default <a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a> device. To save such plots as PDF, use the Cairo device, e.g. <code>ggplot2::ggsave("plot.pdf", device = grDevices::cairo_pdf)</code>, or in R Markdown the chunk option <code>dev = "cairo_pdf"</code>.</p>
     </div>
@@ -85,7 +89,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "$1 500.00" "$2 499.50"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">profit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>group <span class="op">=</span> <span class="va">LETTERS</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>,</span></span>
-<span class="r-in"><span>                     profit <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">10000</span>, <span class="fl">25000</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                     profit <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12500</span>, <span class="fl">24750.5</span>, <span class="fl">18300</span>, <span class="fl">10450.25</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># the default pdf() and postscript() devices cannot draw the euro sign;</span></span></span>
 <span class="r-in"><span><span class="co"># use e.g. cairo_pdf(), png() or the RStudio plot pane instead</span></span></span>

@@ -24,6 +24,14 @@ get_plot_title(plot, valid_filename = TRUE, default = NULL)
 
   The default value, if a plot title is absent.
 
+## Value
+
+A [character](https://rdrr.io/r/base/character.html) of length 1: the
+plot title, a title guessed from the mapping, or `default`. With
+`valid_filename = TRUE`, it is lowercase, characters that are invalid in
+filenames are removed, and spaces and dots are replaced by underscores.
+`NULL` if no title can be determined.
+
 ## Examples
 
 ``` r

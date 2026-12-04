@@ -32,6 +32,11 @@ dollars(x, big.mark = big_mark(), decimal.mark = dec_mark(), ...)
   Any argument to give to the geom. This will override automatically-set
   settings for the geom.
 
+## Value
+
+A [character](https://rdrr.io/r/base/character.html) vector of the same
+length as `x`.
+
 ## Details
 
 The euro sign of `euros()` cannot be encoded by the default
@@ -49,7 +54,7 @@ dollars(c(1500, 2499.5))
 #> [1] "$1 500.00" "$2 499.50"
 
 profit <- data.frame(group = LETTERS[1:4],
-                     profit = runif(4, 10000, 25000))
+                     profit = c(12500, 24750.5, 18300, 10450.25))
 
 # the default pdf() and postscript() devices cannot draw the euro sign;
 # use e.g. cairo_pdf(), png() or the RStudio plot pane instead

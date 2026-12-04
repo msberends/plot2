@@ -200,7 +200,7 @@ iris |> create_interactively()
 ```
 
 ![The Shiny app of
-create_interactively()](reference/figures/create_interactively.jpg)
+create_interactively()](reference/figures/create_interactively.png)
 
 The Shiny app of create_interactively()
 

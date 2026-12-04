@@ -38,6 +38,11 @@ theme_minimal2(
 
   Colour to set for the background.
 
+## Value
+
+A `ggplot2` [theme](https://ggplot2.tidyverse.org/reference/theme.html)
+object.
+
 ## Examples
 
 ``` r

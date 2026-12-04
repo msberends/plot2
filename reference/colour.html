@@ -145,7 +145,7 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">get_colour</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"tan1"</span>, <span class="st">"#ffa"</span>, <span class="st">"FFAA00"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "#FF0000"<span style="background-color: #FF0000;"> </span> "#FFA54F"<span style="background-color: #FFAF5F;"> </span> "#FFFFAA"<span style="background-color: #FFFFAF;"> </span> "#FFAA00"<span style="background-color: #FFAF00;"> </span> </span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">2.5</span>, <span class="fl">1.5</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="co"># set plot margins for below plots</span></span></span>
+<span class="r-in"><span><span class="va">old_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">2.5</span>, <span class="fl">1.5</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="co"># set plot margins for below plots</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># all colourblind-safe colour palettes from the famous viridisLite package</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">7</span>,</span></span>
@@ -163,6 +163,7 @@
 <span class="r-in"><span>        col <span class="op">=</span> <span class="fu">get_colour</span><span class="op">(</span><span class="st">"R4"</span>, <span class="fl">20</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>        main <span class="op">=</span> <span class="st">"Not anymore!"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="colour-4.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">old_par</span><span class="op">)</span> <span class="co"># restore the plot margins</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Registering Colours --------------------------------------------------</span></span></span>
@@ -216,7 +217,7 @@
 <span class="r-plt img"><img src="colour-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Or even set the option to use it in any future plot:</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>plot2.colour <span class="op">=</span> <span class="st">"my_organisation"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">old_options</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>plot2.colour <span class="op">=</span> <span class="st">"my_organisation"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">iris</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="plot2.html">plot2</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Species</span>, y <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/where.html" class="external-link">where</a></span><span class="op">(</span><span class="va">is.double</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -224,14 +225,16 @@
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Using <span style="color: #00BB00;">type = "boxplot"</span> since all groups in <span style="color: #00BB00;">Species</span><span style="color: #000000;"> and </span><span style="color: #00BB00;">category</span> contain at least three values</span>
 <span class="r-plt img"><img src="colour-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># reset option again</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>plot2.colour <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># restore the previous option</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">old_options</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># unregister colours with a regular expression on their names</span></span></span>
 <span class="r-in"><span><span class="fu">unregister_colour</span><span class="op">(</span><span class="st">"^red"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 4 colours unregistered.</span>
 <span class="r-in"><span><span class="fu">unregister_colour</span><span class="op">(</span><span class="st">"^my_organisation$"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 1 colour unregistered.</span>
+<span class="r-in"><span><span class="fu">unregister_colour</span><span class="op">(</span><span class="st">"^(navy_blue|burnt_orange|forest_green|goldenrod_yellow|slate_grey|plum_purple)$"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 6 colours unregistered.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use add_white() to add white to existing colours:</span></span></span>

@@ -118,9 +118,9 @@ netherlands |>
 
 ## Adding layers
 
-[`add_sf()`](https://msberends.github.io/plot2/reference/add_type.md)
-adds another layer of `sf` data to a map, for example to outline a
-selection of areas:
+[`add_sf()`](https://msberends.github.io/plot2/reference/add_sf.md) adds
+another layer of `sf` data to a map, for example to outline a selection
+of areas:
 
 ``` r
 

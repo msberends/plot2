@@ -29,8 +29,10 @@ and its shortcuts add layers to a plot.
   [`add_col()`](https://msberends.github.io/plot2/reference/add_type.md)
   [`add_errorbar()`](https://msberends.github.io/plot2/reference/add_type.md)
   [`add_smooth()`](https://msberends.github.io/plot2/reference/add_type.md)
-  [`add_sf()`](https://msberends.github.io/plot2/reference/add_type.md)
   : Add Plot Element
+
+- [`add_sf()`](https://msberends.github.io/plot2/reference/add_sf.md) :
+  Add Simple Features to a Plot
 
 ## Changing plots
 

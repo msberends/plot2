@@ -133,7 +133,7 @@ your package.
 get_colour(c("red", "tan1", "#ffa", "FFAA00"))
 #> [1] "#FF0000"  "#FFA54F"  "#FFFFAA"  "#FFAA00"  
 
-par(mar = c(0.5, 2.5, 1.5, 0)) # set plot margins for below plots
+old_par <- par(mar = c(0.5, 2.5, 1.5, 0)) # set plot margins for below plots
 
 # all colourblind-safe colour palettes from the famous viridisLite package
 barplot(1:7,
@@ -151,6 +151,7 @@ barplot(20:1,
         col = get_colour("R4", 20),
         main = "Not anymore!")
 
+par(old_par) # restore the plot margins
 
 
 # Registering Colours --------------------------------------------------
@@ -204,7 +205,7 @@ iris |>
 
 
 # Or even set the option to use it in any future plot:
-options(plot2.colour = "my_organisation")
+old_options <- options(plot2.colour = "my_organisation")
 
 iris |>
   plot2(x = Species, y = where(is.double))
@@ -212,14 +213,16 @@ iris |>
 #> Using type = "boxplot" since all groups in Species and category contain at least three values
 
 
-# reset option again
-options(plot2.colour = NULL)
+# restore the previous option
+options(old_options)
 
 # unregister colours with a regular expression on their names
 unregister_colour("^red")
 #> 4 colours unregistered.
 unregister_colour("^my_organisation$")
 #> 1 colour unregistered.
+unregister_colour("^(navy_blue|burnt_orange|forest_green|goldenrod_yellow|slate_grey|plum_purple)$")
+#> 6 colours unregistered.
 
 
 # Use add_white() to add white to existing colours:
