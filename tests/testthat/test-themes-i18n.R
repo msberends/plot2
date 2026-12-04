@@ -48,6 +48,8 @@ test_that("non-ASCII column names and titles are kept", {
 })
 
 test_that("y.age and y.24h labels do not depend on LC_COLLATE", {
+  has_nl <- suppressWarnings(withr::with_locale(c(LC_COLLATE = "nl_NL.UTF-8"), Sys.getlocale("LC_COLLATE")))
+  skip_if_not(identical(has_nl, "nl_NL.UTF-8"), "no Dutch locale installed")
   d <- data.frame(x = c("a", "b"), y = c(5, 20))
   a <- withr::with_locale(c(LC_COLLATE = "C"), axis_labels(plot2(d, x, y, y.age = TRUE), "y"))
   b <- withr::with_locale(c(LC_COLLATE = "nl_NL.UTF-8"), axis_labels(plot2(d, x, y, y.age = TRUE), "y"))
