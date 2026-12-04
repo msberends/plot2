@@ -47,8 +47,10 @@ jobs:
           - {os: ubuntu-latest,  r: 'oldrel-3'}
           # the minimum R version declared in DESCRIPTION; only the hard dependencies
           # (Imports) are installed, since some suggested packages (e.g. arrow, readxl)
-          # need a newer R; tests and examples skip when a suggested package is missing
-          - {os: ubuntu-latest,  r: '4.1', hard-deps-only: true}
+          # need a newer R; tests and examples skip when a suggested package is missing;
+          # S7 >= 1.0.0 (imported by ggplot2) needs R >= 4.2, so the last S7 version
+          # that supports R 4.1 is installed explicitly
+          - {os: ubuntu-latest,  r: '4.1', hard-deps-only: true, pinned-packages: ', S7@0.2.2'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -77,7 +79,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           dependencies: ${{ matrix.config.hard-deps-only && '"hard"' || '"all"' }}
-          extra-packages: ${{ matrix.config.hard-deps-only && 'any::rcmdcheck, any::testthat, any::knitr, any::rmarkdown' || 'any::rcmdcheck' }}
+          extra-packages: ${{ matrix.config.hard-deps-only && 'any::rcmdcheck, any::testthat, any::knitr, any::rmarkdown' || 'any::rcmdcheck' }}${{ matrix.config.pinned-packages }}
           needs: check
           upgrade: 'TRUE'
 
