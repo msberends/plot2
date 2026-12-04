@@ -341,7 +341,7 @@ iris |> create_interactively()
 ```
 
 <figure>
-<img src="man/figures/create_interactively.jpg"
+<img src="man/figures/create_interactively.png"
 alt="The Shiny app of create_interactively()" />
 <figcaption aria-hidden="true">The Shiny app of
 create_interactively()</figcaption>
