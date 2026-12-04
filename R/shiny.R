@@ -45,7 +45,7 @@
 #' @return With `run = TRUE`, nothing (the app runs until it is closed). With `run = FALSE`, an app object of class `shiny.appobj` that can be run with [shiny::runApp()] or deployed.
 #' @export
 #' @examples
-#' \dontrun{
+#' if (interactive()) {
 #'
 #' create_interactively()
 #'

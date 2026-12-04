@@ -9,6 +9,9 @@ dec_mark()
 
 big_mark()
 }
+\value{
+A \link{character} of length 1: \code{\link[=dec_mark]{dec_mark()}} returns \code{"."} or \code{","}; \code{\link[=big_mark]{big_mark()}} returns \code{"."}, \code{","}, \code{" "} or \code{""}.
+}
 \description{
 These functions determine which characters the decimal mark and big mark should be that are used in plotting. They base the determination on \code{getOption("OutDec")}, which is also what \code{\link[base:format]{base::format()}} uses.
 }
@@ -23,8 +26,8 @@ dec_mark()
 # and big_mark() returns a space if dec_mark() returns ".":
 big_mark()
 
-# you you can set options to alter behaviour:
-options(plot2.decimal.mark = ",", plot2.big.mark = ".")
+# you can set options to alter behaviour:
+old_options <- options(plot2.decimal.mark = ",", plot2.big.mark = ".")
 dec_mark()
 big_mark()
 
@@ -36,6 +39,6 @@ options(plot2.big.mark = ",")
 dec_mark()
 big_mark()
 
-# clean up
-options(plot2.decimal.mark = NULL, plot2.big.mark = NULL)
+# restore the previous options
+options(old_options)
 }

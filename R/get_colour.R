@@ -36,7 +36,7 @@ viridisLite_colours <- c("viridis", "magma", "inferno", "plasma", "cividis", "ro
 #' @examples
 #' get_colour(c("red", "tan1", "#ffa", "FFAA00"))
 #' 
-#' par(mar = c(0.5, 2.5, 1.5, 0)) # set plot margins for below plots
+#' old_par <- par(mar = c(0.5, 2.5, 1.5, 0)) # set plot margins for below plots
 #' 
 #' # all colourblind-safe colour palettes from the famous viridisLite package
 #' barplot(1:7,
@@ -50,6 +50,7 @@ viridisLite_colours <- c("viridis", "magma", "inferno", "plasma", "cividis", "ro
 #' barplot(20:1,
 #'         col = get_colour("R4", 20),
 #'         main = "Not anymore!")
+#' par(old_par) # restore the plot margins
 get_colour <- function(x, length = 1, transparency = 0) {
   
   if (is.null(x)) {
@@ -272,17 +273,18 @@ get_colour <- function(x, length = 1, transparency = 0) {
 #'   plot2(x = Species, y = where(is.double), colour = "my_organisation")
 #' 
 #' # Or even set the option to use it in any future plot:
-#' options(plot2.colour = "my_organisation")
+#' old_options <- options(plot2.colour = "my_organisation")
 #' 
 #' iris |>
 #'   plot2(x = Species, y = where(is.double))
 #' 
-#' # reset option again
-#' options(plot2.colour = NULL)
+#' # restore the previous option
+#' options(old_options)
 #' 
 #' # unregister colours with a regular expression on their names
 #' unregister_colour("^red")
 #' unregister_colour("^my_organisation$")
+#' unregister_colour("^(navy_blue|burnt_orange|forest_green|goldenrod_yellow|slate_grey|plum_purple)$")
 register_colour <- function(...) {
   dots <- list(...)
   if (length(dots) == 1 && is.null(names(dots)) && !is.null(names(dots[[1]]))) {

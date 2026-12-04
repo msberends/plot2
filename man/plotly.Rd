@@ -16,6 +16,9 @@ plotly_style(plot, ...)
 
 In case of \code{\link[=plotly_style]{plotly_style()}}: arguments to pass on to \code{\link[plotly:style]{style()}} to change the Plotly style object}
 }
+\value{
+A Plotly object of class \code{plotly}, see \code{\link[plotly:ggplotly]{plotly::ggplotly()}}.
+}
 \description{
 Transform a \code{ggplot2}/\code{plot2} object to an interactive plot using the \href{https://plotly.com/r/}{Plotly R Open Source Graphing Library}.
 }

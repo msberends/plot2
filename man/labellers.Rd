@@ -19,6 +19,9 @@ dollars(x, big.mark = big_mark(), decimal.mark = dec_mark(), ...)
 
 \item{...}{Any argument to give to the geom. This will override automatically-set settings for the geom.}
 }
+\value{
+A \link{character} vector of the same length as \code{x}.
+}
 \description{
 Format numbers as currency, rounding values to dollars or cents using a convenient heuristic.
 }
@@ -30,7 +33,7 @@ euros(c(1500, 2499.5))
 dollars(c(1500, 2499.5))
 
 profit <- data.frame(group = LETTERS[1:4],
-                     profit = runif(4, 10000, 25000))
+                     profit = c(12500, 24750.5, 18300, 10450.25))
 
 # the default pdf() and postscript() devices cannot draw the euro sign;
 # use e.g. cairo_pdf(), png() or the RStudio plot pane instead

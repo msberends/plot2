@@ -63,7 +63,7 @@ Each plot is computed in the R process of the app, so a visitor can still ask fo
 }
 
 \examples{
-\dontrun{
+if (interactive()) {
 
 create_interactively()
 

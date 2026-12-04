@@ -5,7 +5,7 @@
 \alias{plot2-package}
 \title{plot2: A Plotting Assistant for Fast 'ggplot2' Visualisations}
 \description{
-A streamlined extension of 'ggplot2' designed to simplify and accelerate the creation of data visualisations. 'plot2' automates common tasks such as axis handling, plot type selection, and data transformation, allowing users to create complex, publication-ready plots with minimal code. It integrates seamlessly with the tidyverse and retains full compatibility with 'ggplot2', while offering additional conveniences like enhanced sorting, faceting, and custom theming.
+A streamlined extension of 'ggplot2' designed to simplify and accelerate the creation of data visualisations. 'plot2' automates common tasks such as axis handling, plot type selection, and data transformation, allowing users to create complex, publication-ready plots with minimal code. It integrates seamlessly with the 'tidyverse' and retains full compatibility with 'ggplot2', while offering additional conveniences like enhanced sorting, faceting, and custom theming.
 }
 \seealso{
 Useful links:
@@ -22,7 +22,7 @@ Useful links:
 Authors:
 \itemize{
   \item Matthijs S. Berends \email{m.s.berends@umcg.nl}
-  \item Erwin E. A. Hassing [contributor]
+  \item Erwin E. A. Hassing
 }
 
 }

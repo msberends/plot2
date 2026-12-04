@@ -11,6 +11,9 @@ add_mapping(plot, ...)
 
 \item{...}{Arguments passed on to \code{\link[ggplot2:aes]{ggplot2::aes()}}.}
 }
+\value{
+A \code{\link[ggplot2:ggplot]{ggplot}} object: \code{plot} with the mapping updated.
+}
 \description{
 This function can be used to adjust the mapping of a plot.
 }

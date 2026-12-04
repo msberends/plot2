@@ -20,6 +20,7 @@
 #' In case of [as_plotly()]: arguments to pass on to [`layout()`][plotly::layout()] to change the Plotly layout object
 #' 
 #' In case of [plotly_style()]: arguments to pass on to [`style()`][plotly::style()] to change the Plotly style object
+#' @return A Plotly object of class `plotly`, see [plotly::ggplotly()].
 #' @importFrom ggplot2 is_ggplot
 #' @rdname plotly
 #' @export
