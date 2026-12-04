@@ -1,5 +1,6 @@
 # plot2 1.99.1
 
+* `plot2` now requires R 4.2.0 or later (was 4.1.0), since `ggplot2` imports `S7`, which requires R 4.2.0 as of version 1.0.0
 * Custom fonts (`font`) failed when a device draws the plot again after `print()`, as the windows() device and the RStudio plots pane do, with many warnings 'font family not found in Windows font database' (and on other devices, e.g. 'not found in PostScript font database' after `replayPlot()`). The font is now switched on as part of the drawing itself, so that redrawing the plot uses it too
 * Messages, cautions and warnings now show arguments, values, columns and functions as code, using the same inline classes of `cli` as `ggplot2`: green where colours can be shown, including the package website, and otherwise quoted with backticks (e.g. `` `type = "point"` ``). Message texts containing braces (`{`, `}`) are now printed as they are, instead of failing.
 * Re-exported from `dplyr`: `case_when()`
@@ -99,7 +100,7 @@
 * `type = "beeswarm"` without the ggbeeswarm package now gives an install hint instead of 'geom_beeswarm() does not exist', and all type aliases and sorting values are documented
 * Corrected typos and factual errors in the help pages of plot2(), add_type(), md_to_expression(), the package options and the netherlands data set
 * The vignettes build when suggested packages (ggplot2movies, ggbeeswarm, ggforce, sf, patchwork, viridisLite) are not installed; the affected examples are then skipped.
-* CI now also checks R 4.1 (the declared minimum) and a set-up with only the hard dependencies
+* CI now also checks R 4.2 (the declared minimum) and a set-up with only the hard dependencies
 * `x.complete`, `category.complete` and `facet.complete` now work for character and factor values (crossed with the other directions), and complete date-times at the observed period instead of per second
 * The colour palette `"ggplot2"` (the default) now gives exactly the colours ggplot2 itself uses, also for more than one colour
 * The help page of `get_colour()` no longer changes at every documentation run

@@ -9,7 +9,7 @@ This file gives Claude (and other AI assistants) the context needed to work effe
 - CRAN/GitHub: <https://github.com/msberends/plot2>
 - Docs site: <https://msberends.github.io/plot2>
 - License: GPL-2
-- Requires R ≥ 4.1.0, ggplot2 ≥ 4.0.0
+- Requires R ≥ 4.2.0, ggplot2 ≥ 4.0.0
 
 ---
 
