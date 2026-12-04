@@ -77,6 +77,27 @@ test_that("add_smooth() adds a smooth layer", {
   expect_identical(geoms(expect_plot2(add_smooth(plot2(df, x, y, type = "point")))), c("GeomPoint", "GeomSmooth"))
 })
 
+test_that("add_smooth() sets method and formula as in ggplot2, so ggplot2 reports nothing", {
+  smooth_layer <- function(p) p$layers[[which(vapply(p$layers, function(l) inherits(l$geom, "GeomSmooth"), logical(1)))]]
+  # fewer than 1000 values per category: loess
+  p <- add_smooth(plot2(iris, Sepal.Length, Sepal.Width, Species))
+  expect_identical(smooth_layer(p)$stat_params$method, "loess")
+  expect_identical(deparse(smooth_layer(p)$stat_params$formula), "y ~ x")
+  expect_no_message(ggplot2::ggplot_build(p))
+  # at least 1000 values in the largest group: gam
+  d <- data.frame(x = rep(1:600, 2), y = rep(1:600, 2) %% 7, f = rep(c("a", "b"), c(1100, 100)))
+  p <- add_smooth(plot2(d, x, y, type = "point"))
+  expect_identical(smooth_layer(p)$stat_params$method, "gam")
+  expect_identical(deparse(smooth_layer(p)$stat_params$formula), "y ~ s(x, bs = \"cs\")")
+  # but per facet, the groups are smaller than 1000
+  p <- add_smooth(plot2(d[d$f == "b" | seq_len(nrow(d)) <= 900, ], x, y, facet = f, type = "point"))
+  expect_identical(smooth_layer(p)$stat_params$method, "loess")
+  # a method that is set is kept
+  p <- add_smooth(plot2(iris, Sepal.Length, Sepal.Width), method = "lm")
+  expect_identical(smooth_layer(p)$stat_params$method, "lm")
+  expect_identical(deparse(smooth_layer(p)$stat_params$formula), "y ~ x")
+})
+
 test_that("add_smooth(legend.value) on a discrete x-axis (#97)", {
   d <- data.frame(g = sprintf("g%02d", 1:12), n = c(3, 5, 4, 6, 8, 7, 9, 11, 10, 12, 14, 13))
   p <- expect_plot2(add_smooth(plot2(d, g, n, type = "point"), legend.value = "Trend"))

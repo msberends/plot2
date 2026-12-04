@@ -81,6 +81,13 @@ import_audit <- function(r_dir, desc_file) {
     skip_ids <- pd$id[which(pd$token %in% c("NS_GET", "NS_GET_INT")) + 1]
     # list elements and slots (tags$div(), x@f()) are not functions to import
     skip_ids <- c(skip_ids, pd$id[which(pd$token %in% c("'$'", "'@'")) + 1])
+    # terms of a formula (y ~ s(x)) are not function calls of the package
+    pd_all <- utils::getParseData(parse(text = u$text, keep.source = TRUE))
+    in_formula <- pd_all$parent[pd_all$token == "'~'"]
+    while (length(in_formula) > 0) {
+      skip_ids <- c(skip_ids, in_formula)
+      in_formula <- setdiff(pd_all$id[pd_all$parent %in% in_formula], skip_ids)
+    }
     calls <- unique(gsub("`", "", pd$text[pd$token %in% c("SYMBOL_FUNCTION_CALL", "SPECIAL") & !pd$id %in% skip_ids]))
     # functions can also be used as values, e.g. lapply(x, rev) or labels = waiver
     syms <- unique(gsub("`", "", pd$text[pd$token == "SYMBOL" & !pd$id %in% skip_ids]))
