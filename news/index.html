@@ -42,7 +42,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.99.1" id="plot2-1991">plot2 1.99.1<a class="anchor" aria-label="anchor" href="#plot2-1991"></a></h2>
-<ul><li>Custom fonts (<code>font</code>) failed when a device draws the plot again after <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, as the windows() device and the RStudio plots pane do, with many warnings ‘font family not found in Windows font database’ (and on other devices, e.g. ‘not found in PostScript font database’ after <code><a href="https://rdrr.io/r/grDevices/recordplot.html" class="external-link">replayPlot()</a></code>). The font is now switched on as part of the drawing itself, so that redrawing the plot uses it too</li>
+<ul><li>
+<code>plot2</code> now requires R 4.2.0 or later (was 4.1.0), since <code>ggplot2</code> imports <code>S7</code>, which requires R 4.2.0 as of version 1.0.0</li>
+<li>Custom fonts (<code>font</code>) failed when a device draws the plot again after <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, as the windows() device and the RStudio plots pane do, with many warnings ‘font family not found in Windows font database’ (and on other devices, e.g. ‘not found in PostScript font database’ after <code><a href="https://rdrr.io/r/grDevices/recordplot.html" class="external-link">replayPlot()</a></code>). The font is now switched on as part of the drawing itself, so that redrawing the plot uses it too</li>
 <li>Messages, cautions and warnings now show arguments, values, columns and functions as code, using the same inline classes of <code>cli</code> as <code>ggplot2</code>: green where colours can be shown, including the package website, and otherwise quoted with backticks (e.g. <code>`type = "point"`</code>). Message texts containing braces (<code>{</code>, <code>}</code>) are now printed as they are, instead of failing.</li>
 <li>Re-exported from <code>dplyr</code>: <code><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when()</a></code>
 </li>
@@ -172,7 +174,7 @@
 <code>type = "beeswarm"</code> without the ggbeeswarm package now gives an install hint instead of ‘geom_beeswarm() does not exist’, and all type aliases and sorting values are documented</li>
 <li>Corrected typos and factual errors in the help pages of plot2(), add_type(), md_to_expression(), the package options and the netherlands data set</li>
 <li>The vignettes build when suggested packages (ggplot2movies, ggbeeswarm, ggforce, sf, patchwork, viridisLite) are not installed; the affected examples are then skipped.</li>
-<li>CI now also checks R 4.1 (the declared minimum) and a set-up with only the hard dependencies</li>
+<li>CI now also checks R 4.2 (the declared minimum) and a set-up with only the hard dependencies</li>
 <li>
 <code>x.complete</code>, <code>category.complete</code> and <code>facet.complete</code> now work for character and factor values (crossed with the other directions), and complete date-times at the observed period instead of per second</li>
 <li>The colour palette <code>"ggplot2"</code> (the default) now gives exactly the colours ggplot2 itself uses, also for more than one colour</li>

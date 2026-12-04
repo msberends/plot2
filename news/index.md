@@ -2,6 +2,8 @@
 
 ## plot2 1.99.1
 
+- `plot2` now requires R 4.2.0 or later (was 4.1.0), since `ggplot2`
+  imports `S7`, which requires R 4.2.0 as of version 1.0.0
 - Custom fonts (`font`) failed when a device draws the plot again after
   [`print()`](https://rdrr.io/r/base/print.html), as the windows()
   device and the RStudio plots pane do, with many warnings ‘font family
@@ -390,7 +392,7 @@
 - The vignettes build when suggested packages (ggplot2movies,
   ggbeeswarm, ggforce, sf, patchwork, viridisLite) are not installed;
   the affected examples are then skipped.
-- CI now also checks R 4.1 (the declared minimum) and a set-up with only
+- CI now also checks R 4.2 (the declared minimum) and a set-up with only
   the hard dependencies
 - `x.complete`, `category.complete` and `facet.complete` now work for
   character and factor values (crossed with the other directions), and
