@@ -7,7 +7,6 @@
 \alias{add_col}
 \alias{add_errorbar}
 \alias{add_smooth}
-\alias{add_sf}
 \title{Add Plot Element}
 \usage{
 add_type(plot, type = NULL, mapping = aes(), ..., data = NULL, move = 0)
@@ -77,23 +76,6 @@ add_smooth(
   move = 0,
   legend.value = NULL
 )
-
-add_sf(
-  plot,
-  sf_data,
-  colour = getOption("plot2.colour_sf", "grey50"),
-  colour_fill = getOption("plot2.colour_sf_fill", getOption("plot2.colour", "ggplot2")),
-  size = 2,
-  linewidth = 0.1,
-  datalabels = NULL,
-  datalabels.colour = "black",
-  datalabels.size = 3,
-  datalabels.angle = 0,
-  datalabels.font = getOption("plot2.font"),
-  datalabels.nudge_y = 0,
-  ...,
-  inherit.aes = FALSE
-)
 }
 \arguments{
 \item{plot}{A \code{ggplot2} plot.}
@@ -114,7 +96,7 @@ add_sf(
 
 \item{inherit.aes}{A \link{logical} to indicate whether the default aesthetics should be inherited, rather than combining with them.}
 
-\item{legend.value}{Text to show in an additional legend that will be created. Since \code{ggplot2} does not actually support this, it may give some false-positive warnings or messages, such as "Removed 1 row containing missing values or values outside the scale range".}
+\item{legend.value}{Text to show in an additional legend that will be created. Since \code{ggplot2} does not support this directly, an invisible layer is added to create the legend.}
 
 \item{min, max}{minimum (lower) and maximum (upper) values of the error bars}
 
@@ -142,14 +124,6 @@ model that \code{method = NULL} would use, then set
 
 \item{se}{Display confidence band around smooth? (\code{TRUE} by default, see
 \code{level} to control.)}
-
-\item{sf_data}{an 'sf' \link{data.frame}}
-
-\item{datalabels}{a column of \code{sf_data} to add as label below the points}
-
-\item{datalabels.colour, datalabels.size, datalabels.angle, datalabels.font}{properties of \code{datalabels}}
-
-\item{datalabels.nudge_y}{if \code{datalabels} is not \code{NULL}, the amount of vertical adjustment of the datalabels in the units of the coordinate reference system (positive value: more to the North, negative value: more to the South), e.g. metres for EPSG:28992 and degrees for EPSG:4326. The default is \code{0}.}
 }
 \value{
 a \code{ggplot} object
@@ -179,12 +153,8 @@ p |> add_line()
 
 p |> add_smooth()
   
-# single values for add_line() will plot 'hline' or 'vline'
-# even considering the `category` if set
-p |> 
-  add_line(y = mean(Sepal.Width))
-
-# set `colour` to ignore existing colours
+# single values for add_line() will plot 'hline' or 'vline';
+# set `colour` to ignore the colours of the `category`,
 # and use `legend.value` to add a legend
 p |> 
   add_line(y = mean(Sepal.Width),
@@ -199,13 +169,6 @@ iris |>
   add_line(y = mean(Sepal.Width),
            legend.value = "Average")
 
-p |>
-  add_point(x = median(Sepal.Length),
-            y = median(Sepal.Width),
-            shape = 13,
-            size = 25,
-            show.legend = FALSE)
-  
 # multiple values will plot multiple lines
 p |> 
   add_line(y = quantile(Sepal.Width, c(0.25, 0.5, 0.75)),
@@ -218,17 +181,10 @@ p |>
             colour = "lightgrey",
             move = -1)
 
-# providing x and y will just plot the points as new data,
-p |> 
-  add_point(y = 2:4,
-            x = 5:7,
-            colour = "red",
-            size = 5)
-
 # any mathematical transformation of current values is supported
-df <- data.frame(var_1 = c(1:100),
-                 var_2 = rnorm(100, 100, 25),
-                 var_3 = rep(LETTERS[1:5], 5))
+df <- data.frame(var_1 = 1:25,
+                 var_2 = round(100 + 25 * sin(1:25), 1),
+                 var_3 = rep(LETTERS[1:5], times = 5))
 df |>
   plot2(var_1, var_2) |> 
   add_line(y = mean(var_2), 
@@ -239,29 +195,10 @@ df |>
           colour = "blue",
           legend.value = "This *is* **some** symbol: $beta$")
 
-# plotting error bars was never easier
-library("dplyr", warn.conflicts = FALSE)
-df2 <- df |> 
-  as_tibble() |> 
-  slice(1:25) |>
-  filter(var_1 <= 50) |> 
-  mutate(error1 = var_2 * 0.9,
-         error2 = var_2 * 1.1)
-
-df2 |> 
+# plotting error bars was never easier: just reference the lower and upper values
+df$error1 <- df$var_2 * 0.9
+df$error2 <- df$var_2 * 1.1
+df |> 
   plot2(var_1, var_2, var_3, type = "col", datalabels = FALSE, alpha = 0.25, width = 0.75) |> 
-  # adding error bars was never easier - just reference the lower and upper values
   add_errorbar(error1, error2)
-
-# adding sf objects is just as convenient as all else
-if (requireNamespace("sf", quietly = TRUE)) {
-  netherlands |> 
-    plot2(colour_fill = "viridis", colour_transparency = 0.75) |>
-    # add the same sf object, but now with empty fill and other options
-    add_sf(netherlands,
-           colour = "black",
-           colour_fill = NA,
-           linetype = 2,
-           linewidth = 0.5)
-}
 }

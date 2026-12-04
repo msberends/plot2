@@ -24,7 +24,7 @@
 #' @param run A logical to run the app (default in an interactive session). Use `run = FALSE` to get the app object instead, for example to deploy it on a server, see *Deployment*.
 #' @param upload_tab A logical to allow uploading data files. When `TRUE`, an **Upload** tab is added to the sidebar, with format-specific options for text (CSV, TSV, TXT), spreadsheet (Excel, OpenDocument), statistical software (SPSS, Stata, SAS, Minitab), Parquet, Feather, JSON, YAML, XML and HTML files; the data set selector then also offers "Upload data set...". R serialisation files (`.rds`, `.rda`) are not accepted, since reading them can run code: pass such data with the `data` argument instead. When `FALSE` (default), the app offers no way to upload files. Uploading requires the `readxl` package, and per format the package that reads it; administrators can install all of them with `plot2:::install_shiny_deps()`.
 #' @details
-#' ![Shiny app example](create_interactively.jpg)
+#' ![Shiny app example](create_interactively.png)
 #'
 #' The app builds a [plot2()] call from the chosen settings, shows the plot and the code, and explains in a panel below the code what [plot2()] decided by itself.
 #' @section Deployment:
@@ -45,7 +45,7 @@
 #' @return With `run = TRUE`, nothing (the app runs until it is closed). With `run = FALSE`, an app object of class `shiny.appobj` that can be run with [shiny::runApp()] or deployed.
 #' @export
 #' @examples
-#' \dontrun{
+#' if (interactive()) {
 #'
 #' create_interactively()
 #'

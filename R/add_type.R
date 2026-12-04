@@ -22,7 +22,7 @@
 #' @param data Data to use in mapping.
 #' @param move Number of layers to move the newly added geom down; the sign is ignored. For example, `move = 1` (or `move = -1`) places the new geom directly below the layer that was on top before it was added. Use [move_layer()] for other changes in the order of layers.
 #' @param inherit.aes A [logical] to indicate whether the default aesthetics should be inherited, rather than combining with them.
-#' @param legend.value Text to show in an additional legend that will be created. Since `ggplot2` does not actually support this, it may give some false-positive warnings or messages, such as "Removed 1 row containing missing values or values outside the scale range".
+#' @param legend.value Text to show in an additional legend that will be created. Since `ggplot2` does not support this directly, an invisible layer is added to create the legend.
 #' @importFrom ggplot2 is_ggplot aes
 #' @rdname add_type
 #' @return a `ggplot` object
@@ -39,12 +39,8 @@
 #' 
 #' p |> add_smooth()
 #'   
-#' # single values for add_line() will plot 'hline' or 'vline'
-#' # even considering the `category` if set
-#' p |> 
-#'   add_line(y = mean(Sepal.Width))
-#'
-#' # set `colour` to ignore existing colours
+#' # single values for add_line() will plot 'hline' or 'vline';
+#' # set `colour` to ignore the colours of the `category`,
 #' # and use `legend.value` to add a legend
 #' p |> 
 #'   add_line(y = mean(Sepal.Width),
@@ -59,13 +55,6 @@
 #'   add_line(y = mean(Sepal.Width),
 #'            legend.value = "Average")
 #' 
-#' p |>
-#'   add_point(x = median(Sepal.Length),
-#'             y = median(Sepal.Width),
-#'             shape = 13,
-#'             size = 25,
-#'             show.legend = FALSE)
-#'   
 #' # multiple values will plot multiple lines
 #' p |> 
 #'   add_line(y = quantile(Sepal.Width, c(0.25, 0.5, 0.75)),
@@ -78,17 +67,10 @@
 #'             colour = "lightgrey",
 #'             move = -1)
 #' 
-#' # providing x and y will just plot the points as new data,
-#' p |> 
-#'   add_point(y = 2:4,
-#'             x = 5:7,
-#'             colour = "red",
-#'             size = 5)
-#'
 #' # any mathematical transformation of current values is supported
-#' df <- data.frame(var_1 = c(1:100),
-#'                  var_2 = rnorm(100, 100, 25),
-#'                  var_3 = rep(LETTERS[1:5], 5))
+#' df <- data.frame(var_1 = 1:25,
+#'                  var_2 = round(100 + 25 * sin(1:25), 1),
+#'                  var_3 = rep(LETTERS[1:5], times = 5))
 #' df |>
 #'   plot2(var_1, var_2) |> 
 #'   add_line(y = mean(var_2), 
@@ -99,31 +81,12 @@
 #'           colour = "blue",
 #'           legend.value = "This *is* **some** symbol: $beta$")
 #' 
-#' # plotting error bars was never easier
-#' library("dplyr", warn.conflicts = FALSE)
-#' df2 <- df |> 
-#'   as_tibble() |> 
-#'   slice(1:25) |>
-#'   filter(var_1 <= 50) |> 
-#'   mutate(error1 = var_2 * 0.9,
-#'          error2 = var_2 * 1.1)
-#' 
-#' df2 |> 
+#' # plotting error bars was never easier: just reference the lower and upper values
+#' df$error1 <- df$var_2 * 0.9
+#' df$error2 <- df$var_2 * 1.1
+#' df |> 
 #'   plot2(var_1, var_2, var_3, type = "col", datalabels = FALSE, alpha = 0.25, width = 0.75) |> 
-#'   # adding error bars was never easier - just reference the lower and upper values
 #'   add_errorbar(error1, error2)
-#' 
-#' # adding sf objects is just as convenient as all else
-#' if (requireNamespace("sf", quietly = TRUE)) {
-#'   netherlands |> 
-#'     plot2(colour_fill = "viridis", colour_transparency = 0.75) |>
-#'     # add the same sf object, but now with empty fill and other options
-#'     add_sf(netherlands,
-#'            colour = "black",
-#'            colour_fill = NA,
-#'            linetype = 2,
-#'            linewidth = 0.5)
-#' }
 add_type <- function(plot, type = NULL, mapping = aes(), ..., data = NULL, move = 0) {
   if (!is_ggplot(plot)) {
     stop("`plot` must be a ggplot2 object.", call. = FALSE)
@@ -363,6 +326,7 @@ add_line <- function(plot, y = NULL, x = NULL, colour = getOption("plot2.colour"
                 mapping = aes(x = x, y = y, linetype = group, group = group),
                 colour = get_colour(colour[1L]),
                 linewidth = validate_linewidth(geom_data$params$linewidth, type = "geom_line", type_backup = "geom_line"),
+                na.rm = TRUE,
                 inherit.aes = FALSE) +
       scale_linetype_manual(name = NULL, values = stats::setNames(linetype, legend.value), labels = label_fn)
   }
@@ -408,6 +372,7 @@ add_point <- function(plot, y = NULL, x = NULL, colour = getOption("plot2.colour
                  mapping = aes(x = x, y = y, shape = group, group = group),
                  colour = get_colour(colour[1L]),
                  size = validate_size(geom_data$params$size, type = "geom_point", type_backup = "geom_point"),
+                 na.rm = TRUE,
                  inherit.aes = FALSE) +
       scale_shape_manual(name = NULL, values = stats::setNames(16, legend.value), labels = label_fn)
   }
@@ -455,6 +420,7 @@ add_col <- function(plot, y = NULL, x = NULL, colour = getOption("plot2.colour",
                mapping = aes(x = x, y = y, linewidth = group, group = group),
                colour = get_colour(colour[1L]),
                fill = get_colour(colour[1L]),
+               na.rm = TRUE,
                inherit.aes = FALSE) +
       scale_linewidth_manual(name = NULL, values = stats::setNames(0.25, legend.value), labels = label_fn)
   }
@@ -585,6 +551,27 @@ add_smooth <- function(plot, y = NULL, x = NULL, colour = getOption("plot2.colou
     geom_data$mapping <- setup_aes(geom_data$mapping, group = geom_data$mapping$colour)
   }
 
+  if (missing(method)) {
+    # choose the method as ggplot2 does (loess below 1000 values per group), but here, as plot2()
+    # does, so that ggplot2 does not report its choice when printing
+    smooth_data <- if (is.null(geom_data$data)) plot$data else geom_data$data
+    group_cols <- c(if (!is.null(geom_data$mapping$colour)) rlang::as_label(geom_data$mapping$colour),
+                    plot$facet$vars())
+    group_cols <- intersect(group_cols, colnames(smooth_data))
+    max_group <- if (length(group_cols) > 0) {
+      max(c(0, table(interaction(smooth_data[group_cols], drop = TRUE))))
+    } else {
+      NROW(smooth_data)
+    }
+    geom_data$params$method <- if (max_group < 1000) "loess" else "gam"
+    plot2_message("Using ", font_code(paste0("method = \"", geom_data$params$method, "\"")),
+                  " since the largest group has ", ifelse(max_group < 1000, "fewer than", "at least"),
+                  " 1000 values")
+  }
+  if (missing(formula) && is.character(geom_data$params$method)) {
+    geom_data$params$formula <- if (geom_data$params$method == "gam") y ~ s(x, bs = "cs") else y ~ x
+  }
+
   p <- add_type(plot = geom_data$plot,
                 type = "smooth",
                 data = geom_data$data,
@@ -604,6 +591,7 @@ add_smooth <- function(plot, y = NULL, x = NULL, colour = getOption("plot2.colou
                 mapping = aes(x = x, y = y, linetype = group),
                 colour = get_colour(colour[1L]),
                 linewidth = validate_linewidth(geom_data$params$linewidth, type = "geom_line", type_backup = "geom_line"),
+                na.rm = TRUE,
                 inherit.aes = FALSE) +
       scale_linetype_manual(name = NULL, values = stats::setNames(linetype, legend.value), labels = label_fn)
   }
@@ -611,14 +599,33 @@ add_smooth <- function(plot, y = NULL, x = NULL, colour = getOption("plot2.colou
   p
 }
 
-#' @rdname add_type
+#' Add Simple Features to a Plot
+#'
+#' Add an 'sf' object (simple features, such as geographic areas, lines or points) as a new layer to an existing `plot2`/`ggplot` plot, for example to draw borders or locations on top of a map. This requires the `sf` package.
+#' @inheritParams add_type
 #' @param sf_data an 'sf' [data.frame]
+#' @param size Size of point geometries.
+#' @param linewidth Width of the lines and borders.
+#' @param ... Arguments passed on to [ggplot2::geom_sf()], such as `linetype`.
 #' @param datalabels a column of `sf_data` to add as label below the points
 #' @param datalabels.colour,datalabels.size,datalabels.angle,datalabels.font properties of `datalabels`
 #' @param datalabels.nudge_y if `datalabels` is not `NULL`, the amount of vertical adjustment of the datalabels in the units of the coordinate reference system (positive value: more to the North, negative value: more to the South), e.g. metres for EPSG:28992 and degrees for EPSG:4326. The default is `0`.
 #' @importFrom dplyr mutate n_distinct
 #' @importFrom ggplot2 aes geom_sf geom_sf_text is_ggplot
+#' @return A [`ggplot`][ggplot2::ggplot()] object.
+#' @seealso [add_type()] for the other `add_*()` functions.
 #' @export
+#' @examples
+#' if (requireNamespace("sf", quietly = TRUE)) {
+#'   netherlands |> 
+#'     plot2(colour_fill = "viridis", colour_transparency = 0.75) |>
+#'     # add the same sf object, but now with empty fill and other options
+#'     add_sf(netherlands,
+#'            colour = "black",
+#'            colour_fill = NA,
+#'            linetype = 2,
+#'            linewidth = 0.5)
+#' }
 add_sf <- function(plot,
                    sf_data,
                    colour = getOption("plot2.colour_sf", "grey50"),

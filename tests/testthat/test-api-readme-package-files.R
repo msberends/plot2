@@ -25,6 +25,9 @@ test_that("the evaluated README chunks run without error or warning", {
   # the README downloads a Google Font
   skip_if_offline("fonts.googleapis.com")
   withr::local_pdf(NULL)
+  # the README switches showtext on for all devices with showtext_auto(), which must not leak
+  # into other tests: it changes the text metrics of every plot drawn after it
+  withr::defer(showtext::showtext_auto(FALSE))
   # the README sets options, so these must not leak into other tests
   withr::local_options(plot2.silent = NULL, plot2.colour = NULL, plot2.colour_font_secondary = NULL)
   res <- eval_chunks(source_file("README.Rmd"), include_unevaluated = FALSE, exclude = "opts_chunk|install.packages")
@@ -38,6 +41,9 @@ test_that("the README chunks marked eval = FALSE run without error or warning to
   # the README downloads a Google Font
   skip_if_offline("fonts.googleapis.com")
   withr::local_pdf(NULL)
+  # the README switches showtext on for all devices with showtext_auto(), which must not leak
+  # into other tests: it changes the text metrics of every plot drawn after it
+  withr::defer(showtext::showtext_auto(FALSE))
   # the README sets options, so these must not leak into other tests
   withr::local_options(plot2.silent = NULL, plot2.colour = NULL, plot2.colour_font_secondary = NULL)
   res <- eval_chunks(source_file("README.Rmd"), exclude = "opts_chunk|install.packages|create_interactively")

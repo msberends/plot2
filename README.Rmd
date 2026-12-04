@@ -280,7 +280,7 @@ Every part of these plots can then be changed with one argument. All arguments a
 iris |> create_interactively()
 ```
 
-![The Shiny app of create_interactively()](man/figures/create_interactively.jpg)
+![The Shiny app of create_interactively()](man/figures/create_interactively.png)
 
 ## Contributing
 

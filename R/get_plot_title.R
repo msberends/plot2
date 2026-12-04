@@ -18,6 +18,7 @@
 #' @param plot A `ggplot2` plot.
 #' @param valid_filename A [logical] to indicate whether the returned value should be a valid filename, defaults to `TRUE`.
 #' @param default The default value, if a plot title is absent.
+#' @return A [character] of length 1: the plot title, a title guessed from the mapping, or `default`. With `valid_filename = TRUE`, it is lowercase, characters that are invalid in filenames are removed, and spaces and dots are replaced by underscores. `NULL` if no title can be determined.
 #' @importFrom ggplot2 is_ggplot
 #' @export
 #' @examples

@@ -39,7 +39,7 @@ With \code{run = TRUE}, nothing (the app runs until it is closed). With \code{ru
 This Shiny app allows for interactive creation of a \code{plot2}.
 }
 \details{
-\figure{create_interactively.jpg}
+\figure{create_interactively.png}
 
 The app builds a \code{\link[=plot2]{plot2()}} call from the chosen settings, shows the plot and the code, and explains in a panel below the code what \code{\link[=plot2]{plot2()}} decided by itself.
 }
@@ -63,7 +63,7 @@ Each plot is computed in the R process of the app, so a visitor can still ask fo
 }
 
 \examples{
-\dontrun{
+if (interactive()) {
 
 create_interactively()
 

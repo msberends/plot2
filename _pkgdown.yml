@@ -44,6 +44,7 @@ reference:
       - plot2
       - plot2-methods
       - add_type
+      - add_sf
 
   - title: Changing plots
     desc: >

@@ -18,6 +18,7 @@
 #' @details If the [option][options()] `"plot2.decimal.mark"` is set, that value will be used for [dec_mark()] if it is either a comma or a full stop.
 #' 
 #' At default, [big_mark()] returns a full stop if [dec_mark()] returns a comma, and a space otherwise. If the [option][options()] `"plot2.big.mark"` is set, that value will be used if it is either a comma (`","`) or a full stop (`"."`) or a space (`" "`) or an empty character (`""`).
+#' @return A [character] of length 1: [dec_mark()] returns `"."` or `","`; [big_mark()] returns `"."`, `","`, `" "` or `""`.
 #' @export
 #' @examples
 #' # at default, this follows `getOption("OutDec")`:
@@ -25,8 +26,8 @@
 #' # and big_mark() returns a space if dec_mark() returns ".":
 #' big_mark()
 #' 
-#' # you you can set options to alter behaviour:
-#' options(plot2.decimal.mark = ",", plot2.big.mark = ".")
+#' # you can set options to alter behaviour:
+#' old_options <- options(plot2.decimal.mark = ",", plot2.big.mark = ".")
 #' dec_mark()
 #' big_mark()
 #' 
@@ -38,8 +39,8 @@
 #' dec_mark()
 #' big_mark()
 #' 
-#' # clean up
-#' options(plot2.decimal.mark = NULL, plot2.big.mark = NULL)
+#' # restore the previous options
+#' options(old_options)
 dec_mark <- function() {
   option_set <- getOption("plot2.decimal.mark", default = NULL)
   if (!is.null(option_set)) {

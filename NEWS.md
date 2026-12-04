@@ -1,5 +1,9 @@
 # plot2 1.99.1
 
+* `add_smooth()` now chooses `method` and `formula` itself, as `plot2(smooth = TRUE)` already did: `"loess"` with `y ~ x` if the largest group (per category and facet) has fewer than 1000 values, and `"gam"` with `y ~ s(x, bs = "cs")` otherwise. The `ggplot2` message about this choice no longer appears when printing
+* `legend.value` in `add_line()`, `add_point()`, `add_col()` and `add_smooth()` no longer gives the false warning 'Removed 1 row containing missing values or values outside the scale range'
+* Suggested packages now require the versions that work with `ggplot2` 4: `patchwork` 1.3.1 or later (for back-to-back plots) and `plotly` 4.11.0 or later (for `as_plotly()`)
+* The help pages of `add_mapping()`, `dec_mark()`, `get_plot_title()`, `euros()`, `as_plotly()` and `theme_minimal2()` now describe their return value, and the examples restore the options and graphical parameters they change
 * `plot2` now requires R 4.2.0 or later (was 4.1.0), since `ggplot2` imports `S7`, which requires R 4.2.0 as of version 1.0.0
 * Custom fonts (`font`) failed when a device draws the plot again after `print()`, as the windows() device and the RStudio plots pane do, with many warnings 'font family not found in Windows font database' (and on other devices, e.g. 'not found in PostScript font database' after `replayPlot()`). The font is now switched on as part of the drawing itself, so that redrawing the plot uses it too
 * Messages, cautions and warnings now show arguments, values, columns and functions as code, using the same inline classes of `cli` as `ggplot2`: green where colours can be shown, including the package website, and otherwise quoted with backticks (e.g. `` `type = "point"` ``). Message texts containing braces (`{`, `}`) are now printed as they are, instead of failing.
@@ -180,4 +184,4 @@
 
 # plot2 1.0.0
 
-* Project rename from [our previous iteration](https://github.com/certe-medical-epidemiology/certeplot2).
+* Project renamed from `certeplot2`, its previous iteration.

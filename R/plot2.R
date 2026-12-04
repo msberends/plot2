@@ -510,7 +510,7 @@ plot2 <- function(.data,
   }
 }
 
-#' @importFrom dplyr across all_of any_of arrange as_tibble bind_cols c_across desc filter group_by left_join mutate n_distinct reframe rowwise select summarise
+#' @importFrom dplyr across all_of any_of arrange as_tibble bind_cols c_across desc filter group_by group_size left_join mutate n_distinct reframe rowwise select summarise
 #' @importFrom ggplot2 aes after_stat coord_cartesian coord_flip element_blank element_text expansion geom_density geom_point geom_segment geom_text ggplot ggplot_build guide_axis guide_legend guides labs margin scale_x_continuous scale_x_discrete scale_y_continuous scale_y_discrete stat_boxplot theme waiver
 #' @importFrom tidyr pivot_longer pivot_wider
 #' @importFrom tidyselect everything matches

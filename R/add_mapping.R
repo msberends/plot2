@@ -17,6 +17,7 @@
 #' This function can be used to adjust the mapping of a plot.
 #' @param plot A `ggplot2` plot.
 #' @param ... Arguments passed on to [ggplot2::aes()].
+#' @return A [`ggplot`][ggplot2::ggplot()] object: `plot` with the mapping updated.
 #' @importFrom ggplot2 is_ggplot aes
 #' @export
 #' @examples 

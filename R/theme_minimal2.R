@@ -20,6 +20,7 @@
 #' @param colour_font_secondary Colour to set for the plot subtitle and caption.
 #' @param colour_font_axis Colour to set for the axis titles on both x and y.
 #' @param colour_background Colour to set for the background.
+#' @return A `ggplot2` [theme][ggplot2::theme()] object.
 #' @importFrom ggplot2 theme
 #' @export
 #' @examples 

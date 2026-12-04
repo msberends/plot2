@@ -13,6 +13,9 @@ get_plot_title(plot, valid_filename = TRUE, default = NULL)
 
 \item{default}{The default value, if a plot title is absent.}
 }
+\value{
+A \link{character} of length 1: the plot title, a title guessed from the mapping, or \code{default}. With \code{valid_filename = TRUE}, it is lowercase, characters that are invalid in filenames are removed, and spaces and dots are replaced by underscores. \code{NULL} if no title can be determined.
+}
 \description{
 Get the title of the plot, or a default value. If the title is not set in a plot, this function tries to generate one from the plot mapping.
 }
