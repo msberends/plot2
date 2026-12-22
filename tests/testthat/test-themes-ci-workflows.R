@@ -33,3 +33,10 @@ test_that("workflow comments do not refer to files that do not exist", {
   refs <- unique(regmatches(wf, regexpr("R/[A-Za-z0-9_.-]+\\.R", wf)))
   expect_true(all(file.exists(file.path(dirname(source_file("DESCRIPTION")), refs))))
 })
+
+test_that("CI checks the CRAN time limits of the tests and examples (#50)", {
+  wf <- paste(readLines(source_file(".github", "workflows", "check.yaml")), collapse = "\n")
+  expect_true(grepl("NOT_CRAN: false", wf, fixed = TRUE) &&
+                grepl("_R_CHECK_TESTS_ELAPSED_TIMEOUT_: 120", wf, fixed = TRUE) &&
+                grepl("plot2-Ex.timings", wf, fixed = TRUE))
+})
