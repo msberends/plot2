@@ -1,7 +1,7 @@
 Package: plot2
 Title: A Plotting Assistant for Fast 'ggplot2' Visualisations
-Date: 2026-12-04
-Version: 1.99.1.9000
+Date: 2027-01-04
+Version: 2.0.0
 Authors@R: c(
   person(given = c("Matthijs", "S."), 
          family = "Berends",
@@ -77,4 +77,5 @@ LazyData: true
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
+Language: en-GB

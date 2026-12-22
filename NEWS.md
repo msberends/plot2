@@ -1,4 +1,6 @@
-# plot2 1.99.1
+# plot2 2.0.0
+
+This is the first release on CRAN. It follows a review and overhaul of the whole package (GitHub milestone v2.0.0), and it breaks code written for the earlier GitHub versions: several arguments were renamed or removed, and many automatic choices were changed (see below). The old argument names give an error that names the new one.
 
 * `add_smooth()` now chooses `method` and `formula` itself, as `plot2(smooth = TRUE)` already did: `"loess"` with `y ~ x` if the largest group (per category and facet) has fewer than 1000 values, and `"gam"` with `y ~ s(x, bs = "cs")` otherwise. The `ggplot2` message about this choice no longer appears when printing
 * `legend.value` in `add_line()`, `add_point()`, `add_col()` and `add_smooth()` no longer gives the false warning 'Removed 1 row containing missing values or values outside the scale range'

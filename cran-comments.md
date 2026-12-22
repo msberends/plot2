@@ -4,10 +4,12 @@ This is a new submission.
 
 `plot2` is a wrapper around 'ggplot2' that creates complete plots with a single function call, including the choice of plot type, data transformations, axis handling and theming. It returns standard `ggplot` objects.
 
+The version number starts at 2.0.0, since versions 1.x were released on GitHub only; this version follows a review and overhaul of the whole package.
+
 ## Test environments
 
 * GitHub Actions: macOS (R release), Windows (R release), Ubuntu (R devel, release, oldrel-1, oldrel-2, oldrel-3), Ubuntu (R 4.2.x, the minimum R version, with hard dependencies only), and Ubuntu (R release, with hard dependencies only)
-* Local: Ubuntu 24.04, R 4.3.3
+* Local: Ubuntu 24.04, R 4.6.2 (`R CMD check --as-cran`)
 
 ## R CMD check results
 

@@ -119,14 +119,14 @@
 #' @param category.character A [logical] to indicate whether the values of the category should be forced to [character]. If not set, whole numbers that look like years (1900 to 25 years after the current year) or months (exactly 1 to 12) become character, with a message. Use `category.character = FALSE` to keep numeric values.
 #' @param x.max_items,category.max_items,facet.max_items Maximum number of items to show, including the item that holds the rest: `x.max_items = 5` shows four values and the rest, see `x.max_txt`. Defaults to infinite. Left `NULL` (default for `x.max_items`), this is infinite, except for `type = "barpercent"` and back-to-back plots (10). The remaining values are grouped into one item and summarised using the `summarise_function` function. **Please note:** the sorting will be applied first, so that e.g. `x.sort = "freq-desc"` with `x.max_items = 5` shows the four most frequent values of the X-axis and the rest.
 #' @param x.max_txt,category.max_txt,facet.max_txt The text of the item that holds the values beyond `*.max_items`. The placeholder `%n` is replaced with the number of values in that item, and `%p` with their share of the total of `y` (or of the rows, when `y` is not numeric). For example, the default `"(rest, x%n)"` gives `"(rest, x4)"` for four values.
-#' @param x.sort,category.sort,facet.sort Sorting of the plotting direction. `category.sort` and `facet.sort` default to `TRUE`; `x.sort` defaults to `NULL`, which sorts text and factors as `TRUE` and leaves continuous values (such as dates and numbers) unsorted. Applying one of the sorting methods will transform the values to an ordered [factor], which `ggplot2` uses to orient the data. Valid values are:
+#' @param x.sort,category.sort,facet.sort Sorting of the plotting direction. `category.sort` and `facet.sort` default to `TRUE`; `x.sort` defaults to `NULL`, which sorts text and factors as `TRUE` and leaves continuous values (such as dates and numbers) unsorted. Applying one of the sorting methods will transform the values to an ordered [base::factor], which `ggplot2` uses to orient the data. Valid values are:
 #' 
 #' - A manual vector of values
-#' - `TRUE`: sort [factor]s on their levels, otherwise sort ascending on alphabet, while maintaining numbers in the text (*numeric* sort)
+#' - `TRUE`: sort [base::factor]s on their levels, otherwise sort ascending on alphabet, while maintaining numbers in the text (*numeric* sort)
 #' - `FALSE`: sort according to the order in the data
 #' - `NULL`: sort automatically, as described above
 #' - `"asc"`, `"alpha"` or `"alpha-asc"`: sort as `TRUE`
-#' - `"desc"` or `"alpha-desc"`: sort [factor]s on their [reversed][rev()] levels, otherwise sort descending on alphabet, while maintaining numbers in the text (*numeric* sort)
+#' - `"desc"` or `"alpha-desc"`: sort [base::factor]s on their [reversed][rev()] levels, otherwise sort descending on alphabet, while maintaining numbers in the text (*numeric* sort)
 #' - `"order"` or `"inorder"`: sort as `FALSE`
 #' - `"freq"` or `"freq-desc"`: sort descending according to the frequencies of `y` computed by `summarise_function` (highest value first)
 #' - `"freq-asc"`: sort ascending according to the frequencies of `y` computed by `summarise_function` (lowest value first)
