@@ -118,6 +118,52 @@ jobs:
           upload-snapshots: true
           build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'
 
+  R-code-check-cran-time-limits:
+    # check as CRAN does (NOT_CRAN=false, so only the CRAN core of the tests runs, #50), and fail
+    # when the tests take more than 2 minutes or any example takes more than 5 seconds; the jobs
+    # above run with NOT_CRAN=true and do not measure this
+    runs-on: ubuntu-latest
+    name: ubuntu-latest (R-release, CRAN time limits)
+
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      NOT_CRAN: false
+      _R_CHECK_TESTS_ELAPSED_TIMEOUT_: 120
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          dependencies: '"all"'
+          needs: check
+          upgrade: 'TRUE'
+
+      - name: Check as CRAN does, with the tests stopped after 2 minutes
+        run: |
+          R CMD build --no-manual .
+          R CMD check --as-cran --no-manual plot2_*.tar.gz
+          grep -A1 "Running .testthat.R" plot2.Rcheck/00check.log || true
+        shell: bash
+
+      - name: Fail on examples that take more than 5 seconds
+        run: |
+          timings <- read.table("plot2.Rcheck/plot2-Ex.timings", header = TRUE, sep = "\t")
+          timings <- timings[order(-timings$elapsed), c("name", "user", "system", "elapsed")]
+          print(head(timings, 5), row.names = FALSE)
+          slow <- timings[timings$elapsed > 5 | timings$user + timings$system > 5, ]
+          if (nrow(slow) > 0) {
+            stop("Examples taking more than 5 seconds: ", toString(slow$name), call. = FALSE)
+          }
+        shell: Rscript {0}
+
   R-source-tree-tests-and-manual:
     # R CMD check runs the tests in <pkg>.Rcheck/tests, where the package source tree is not
     # available: tests that read the source (vignettes, README, workflows, imports, ...) skip
