@@ -211,3 +211,9 @@ test_that("axis_guide_angle() reads the angle of an axis guide", {
   expect_identical(axis_guide_angle(gg_bar + guides(x = guide_axis(angle = 45))), 45)
   expect_null(axis_guide_angle(gg_bar))
 })
+
+test_that("is_dev_version() detects development versions", {
+  expect_false(is_dev_version("stats"))
+  local_mocked_bindings(packageVersion = function(pkg, ...) package_version("4.0.5.9000"), .package = "utils")
+  expect_true(is_dev_version("ggplot2"))
+})

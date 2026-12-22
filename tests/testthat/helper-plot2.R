@@ -468,10 +468,20 @@ expect_clean_state <- function(object, check = c("state", "rng", "locale")) {
 
 # Snapshots --------------------------------------------------------------------
 
-#' Visual snapshot test via vdiffr; skipped on CRAN and without vdiffr.
+#' TRUE if the installed package is a development version (x.y.z.9000 or
+#' higher), as installed by the workflow check_dev_versions.
+is_dev_version <- function(pkg) {
+  v <- unlist(utils::packageVersion(pkg))
+  length(v) >= 4 && v[4] >= 9000
+}
+
+#' Visual snapshot test via vdiffr; skipped on CRAN, without vdiffr, and with a
+#' development version of ggplot2, since the snapshots record the SVG output of
+#' the released ggplot2 (the SVG markup can change without a visible change).
 expect_plot2_snapshot <- function(title, p) {
   testthat::skip_on_cran()
   testthat::skip_if_not_installed("vdiffr")
+  testthat::skip_if(is_dev_version("ggplot2"), "development version of ggplot2")
   vdiffr::expect_doppelganger(title, p)
 }
 
