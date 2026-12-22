@@ -115,7 +115,7 @@ This is the first release on CRAN. It follows a review and overhaul of the whole
 * Without `y` and without a numeric column, `plot2()` now counts rows (`y = n()`) instead of stopping; Sankey plots can be drawn from raw rows
 * `type = "barpercent"` without `y` now counts rows instead of summing the first numeric column
 * `options(plot2.default_type = )` now accepts the same values as `type`, such as `"line"` and `"l"`
-* `colour_opacity` now also applies to the default colours and to all built-in R palettes
+* `colour_transparency` now also applies to the default colours and to all built-in R palettes
 * Subsetting a colour vector with `[` or `[[` now keeps the `colour` class
 * `theme_minimal2()` text sizes are now plain numbers instead of grid units
 * `theme_minimal2(...)` now changes only the given properties, like `+ theme(...)`
@@ -137,7 +137,7 @@ This is the first release on CRAN. It follows a review and overhaul of the whole
 * `category.focus` now also works with the default colours; the focused category keeps its own colour
 * Long titles with accented, Greek, Cyrillic or CJK characters are now wrapped like other titles
 * `x.limits` now works for a discrete x axis: `x.limits = c("b", "a")` shows only these items, in this order
-* `x.lbl_angle` and `x.lbl_align` now also apply to horizontal plots, where the x axis labels are on the vertical axis
+* `x.label_angle` and `x.label_align` now also apply to horizontal plots, where the x axis labels are on the vertical axis
 * `summarise_function = NULL` now keeps all values instead of failing for duplicate x values, as documented
 * `summarise_function` must now return a single value per group, with a clear error otherwise; groups whose summary is `NA` are no longer dropped silently
 * A column named `n` in `x`, `category` or `facet` no longer breaks the summarising of `y`
@@ -153,7 +153,6 @@ This is the first release on CRAN. It follows a review and overhaul of the whole
 * Fixed: `category.percent = TRUE` failed for numeric categories
 * Fixed: a logarithmic `category.transform` failed when the automatic colour scale started at 0
 * Fixed: transformation objects such as `scales::transform_log10()` in `x.transform`, `y.transform` and `category.transform` caused errors
-* Fixed: `x.mic = TRUE` failed with current versions of the AMR package
 * Fixed: logarithmic and other transformed x axes got linear breaks
 * Fixed: `horizontal = TRUE` with a numeric x removed all data points
 * Fixed: `x.limits` on a numeric x announced `x.expand = 0` but still padded the axis, so it did not end at the given limits
@@ -162,7 +161,7 @@ This is the first release on CRAN. It follows a review and overhaul of the whole
 * Fixed: axes and colour bars for small whole numbers had no breaks below zero
 * Error messages no longer show internal function calls
 * Fixed: several short hex colours (such as `"#f0a"`) were all replaced by the first one, and invalid hex codes could pass validation
-* Fixed: an invalid `dec_mark` or `big_mark` option no longer becomes the decimal or big mark; it gives an R warning and falls back to the default
+* Fixed: an invalid `plot2.decimal.mark` or `plot2.big.mark` option no longer becomes the decimal or big mark; it gives an R warning and falls back to the default
 * Fixed: UpSet plots with `print = TRUE` raised an error after printing; `print = TRUE` now always returns the plot invisibly
 * Fixed: types that merely contain "bar" (such as `"errorbar"` and `"crossbar"`) were turned into horizontal columns
 * Fixed: `theme = theme_bw` (a theme function instead of its name) failed in several plot types
