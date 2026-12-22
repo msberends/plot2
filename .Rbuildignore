@@ -16,3 +16,4 @@
 ^\.claude$
 ^vignettes/articles$
 ^cran-comments\.md$
+^release\.md$
