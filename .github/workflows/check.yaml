@@ -155,8 +155,11 @@ jobs:
 
       - name: Fail on examples that take more than 5 seconds
         run: |
-          timings <- read.table("plot2.Rcheck/plot2-Ex.timings", header = TRUE, sep = "\t")
-          timings <- timings[order(-timings$elapsed), c("name", "user", "system", "elapsed")]
+          # data rows end in a tab, so read without the header (else the names become row names)
+          timings <- read.table("plot2.Rcheck/plot2-Ex.timings", header = FALSE, skip = 1, sep = "\t",
+                                fill = TRUE, quote = "", comment.char = "", stringsAsFactors = FALSE)[, 1:4]
+          names(timings) <- c("name", "user", "system", "elapsed")
+          timings <- timings[order(-timings$elapsed), ]
           print(head(timings, 5), row.names = FALSE)
           slow <- timings[timings$elapsed > 5 | timings$user + timings$system > 5, ]
           if (nrow(slow) > 0) {
