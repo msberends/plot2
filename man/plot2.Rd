@@ -309,14 +309,14 @@ The \code{category.title} defaults to \code{TRUE} if the legend items are numeri
 
 \item{category.character}{A \link{logical} to indicate whether the values of the category should be forced to \link{character}. If not set, whole numbers that look like years (1900 to 25 years after the current year) or months (exactly 1 to 12) become character, with a message. Use \code{category.character = FALSE} to keep numeric values.}
 
-\item{x.sort, category.sort, facet.sort}{Sorting of the plotting direction. \code{category.sort} and \code{facet.sort} default to \code{TRUE}; \code{x.sort} defaults to \code{NULL}, which sorts text and factors as \code{TRUE} and leaves continuous values (such as dates and numbers) unsorted. Applying one of the sorting methods will transform the values to an ordered \link{factor}, which \code{ggplot2} uses to orient the data. Valid values are:
+\item{x.sort, category.sort, facet.sort}{Sorting of the plotting direction. \code{category.sort} and \code{facet.sort} default to \code{TRUE}; \code{x.sort} defaults to \code{NULL}, which sorts text and factors as \code{TRUE} and leaves continuous values (such as dates and numbers) unsorted. Applying one of the sorting methods will transform the values to an ordered \link[base:factor]{base::factor}, which \code{ggplot2} uses to orient the data. Valid values are:
 \itemize{
 \item A manual vector of values
-\item \code{TRUE}: sort \link{factor}s on their levels, otherwise sort ascending on alphabet, while maintaining numbers in the text (\emph{numeric} sort)
+\item \code{TRUE}: sort \link[base:factor]{base::factor}s on their levels, otherwise sort ascending on alphabet, while maintaining numbers in the text (\emph{numeric} sort)
 \item \code{FALSE}: sort according to the order in the data
 \item \code{NULL}: sort automatically, as described above
 \item \code{"asc"}, \code{"alpha"} or \code{"alpha-asc"}: sort as \code{TRUE}
-\item \code{"desc"} or \code{"alpha-desc"}: sort \link{factor}s on their \link[=rev]{reversed} levels, otherwise sort descending on alphabet, while maintaining numbers in the text (\emph{numeric} sort)
+\item \code{"desc"} or \code{"alpha-desc"}: sort \link[base:factor]{base::factor}s on their \link[=rev]{reversed} levels, otherwise sort descending on alphabet, while maintaining numbers in the text (\emph{numeric} sort)
 \item \code{"order"} or \code{"inorder"}: sort as \code{FALSE}
 \item \code{"freq"} or \code{"freq-desc"}: sort descending according to the frequencies of \code{y} computed by \code{summarise_function} (highest value first)
 \item \code{"freq-asc"}: sort ascending according to the frequencies of \code{y} computed by \code{summarise_function} (lowest value first)
