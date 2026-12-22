@@ -44,6 +44,14 @@ examples run well under 5 seconds in `R CMD check --as-cran`
 
 ## 2. Version and documentation
 
+All changes for the release, from this section on, go on a branch
+`release-X.Y.Z` with a pull request to `main` (e.g. #164 for v2.0.0).
+The pull request is merged only after CRAN has accepted the package, so
+that `main` never shows a version that CRAN has not accepted.
+
+`git switch -c release-X.Y.Z`, and after the changes below
+`git push -u origin release-X.Y.Z` and `gh pr create --base main`
+
 `DESCRIPTION`: `Version: X.Y.Z` and `Date:` set to the submission date
 
 `NEWS.md`: line 1 is `# plot2 X.Y.Z`, and the section describes every
@@ -84,8 +92,10 @@ documentation
 
 ## 4. Submission
 
+On the branch `release-X.Y.Z`:
 [`devtools::submit_cran()`](https://devtools.r-lib.org/reference/submit_cran.html);
-this also creates or updates `CRAN-SUBMISSION` (version, date and SHA)
+this also creates or updates `CRAN-SUBMISSION` (version, date and SHA),
+which is committed to the branch
 
 Confirm the submission through the link in the e-mail from CRAN
 
@@ -97,10 +107,11 @@ resubmit if needed (keep the version number unless CRAN asks otherwise)
 `git status`: only the intended files are changed, with no build
 leftovers (e.g., `plot2_X.Y.Z.tar.gz`, `plot2.Rcheck/`, `Rplots.pdf`)
 
-Commit the release with only the version as message:
-`git add -u && git commit -m "vX.Y.Z"`
+Commit any last changes to the branch `release-X.Y.Z` and push it
 
-`git push origin main` (this also rebuilds the website)
+Merge the pull request into `main` with a merge commit titled `vX.Y.Z`:
+`gh pr merge <number> --merge --subject "vX.Y.Z"` (this also rebuilds
+the website), then `git switch main && git pull`
 
 Create the tag through a GitHub release, with the `NEWS.md` section of
 this version without its `# plot2 X.Y.Z` heading as release notes:
@@ -111,7 +122,7 @@ gh release create vX.Y.Z --target main --title "plot2 vX.Y.Z" --notes-file notes
 rm notes.md
 ```
 
-`git fetch --tags` and check that `vX.Y.Z` points at the release commit
+`git fetch --tags` and check that `vX.Y.Z` points at the merge commit
 
 Close the GitHub milestone of this version
 
@@ -120,11 +131,16 @@ Close the GitHub milestone of this version
 `NEWS.md`: put a new line 1 `# plot2 X.Y.Z.9000`, followed by an empty
 line, above `# plot2 X.Y.Z`
 
+After the first CRAN release only: change the installation section of
+`README.Rmd` (it says that `plot2` is not on CRAN yet) and rebuild
+`README.md` with
+[`devtools::build_readme()`](https://devtools.r-lib.org/reference/build_readme.html)
+
 After the first CRAN release only: update *API Decisions* in
 `CLAUDE.md`, since breaking changes then need deprecation instead of
 being made directly
 
-Commit and push to `main`
+Commit and push to `main`, and delete the branch `release-X.Y.Z`
 
 Check that the GitHub Actions succeed and the website
 (<https://msberends.github.io/plot2>) shows the new version

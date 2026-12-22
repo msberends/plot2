@@ -277,6 +277,7 @@
 </tr><tr><td>Ubuntu latest</td>
 <td>devel, release, oldrel-1, oldrel-2, oldrel-3, and 4.2 (minimum R version, hard dependencies only)</td>
 </tr></tbody></table><ul><li><p>A separate Ubuntu job checks with the hard dependencies (Imports) only.</p></li>
+<li><p>The job “CRAN time limits” checks as CRAN does (<code>NOT_CRAN=false</code>, <code>--as-cran</code>): it fails when the tests of the CRAN core take more than 2 minutes (<code>_R_CHECK_TESTS_ELAPSED_TIMEOUT_</code>) or any example more than 5 seconds.</p></li>
 <li><p>R CMD check runs the tests from <code>&lt;pkg&gt;.Rcheck</code>, where the source tree is absent, so tests that use <code>source_file()</code> skip there. The job “source tree tests and PDF manual” runs exactly those test files from the repository and builds the PDF manual, which the check jobs skip with <code>--no-manual</code> but CRAN builds.</p></li>
 <li><p>macOS additionally installs <code>proj</code> + <code>gdal</code> (required by the <code>sf</code> suggested dependency).</p></li>
 <li><p>Vignettes are built with <code>--compact-vignettes=gs+qpdf</code>.</p></li>

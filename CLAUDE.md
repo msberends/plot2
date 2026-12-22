@@ -272,6 +272,11 @@ daily at 01:00 UTC.
 - A separate Ubuntu job checks with the hard dependencies (Imports)
   only.
 
+- The job “CRAN time limits” checks as CRAN does (`NOT_CRAN=false`,
+  `--as-cran`): it fails when the tests of the CRAN core take more than
+  2 minutes (`_R_CHECK_TESTS_ELAPSED_TIMEOUT_`) or any example more than
+  5 seconds.
+
 - R CMD check runs the tests from `<pkg>.Rcheck`, where the source tree
   is absent, so tests that use `source_file()` skip there. The job
   “source tree tests and PDF manual” runs exactly those test files from
