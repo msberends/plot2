@@ -137,7 +137,7 @@ New files **must** include this header verbatim at the top.
 - Every exported function must have a `@examples` block.
 - Internal helpers use `@keywords internal` (no `@export`).
 - Never edit `man/` or `NAMESPACE` by hand – always regenerate with
-  `devtools::document()`.
+  [`devtools::document()`](https://devtools.r-lib.org/reference/document.html).
 - Roxygen blocks must end with `@examples`.
 
 ``` r
@@ -378,7 +378,9 @@ devtools::build_readme()
 ```
 
 > **Note**: `man/` and `NAMESPACE` are auto-generated – commit them
-> after running `devtools::document()`, but never edit them directly.
+> after running
+> [`devtools::document()`](https://devtools.r-lib.org/reference/document.html),
+> but never edit them directly.
 
 ------------------------------------------------------------------------
 
@@ -391,7 +393,8 @@ devtools::build_readme()
 3.  Register any new NSE column names in
     [`globalVariables()`](https://rdrr.io/r/utils/globalVariables.html)
     in `R/utils.R`.
-4.  Add `@importFrom` tags and re-run `devtools::document()`.
+4.  Add `@importFrom` tags and re-run
+    [`devtools::document()`](https://devtools.r-lib.org/reference/document.html).
 5.  Write tests in a per-topic file in `tests/testthat/` using the
     helpers in `helper-plot2.R`.
 6.  Document the new type in the `@param type` block in `R/plot2.R`,

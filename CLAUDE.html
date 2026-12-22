@@ -185,7 +185,7 @@
 <li>Group related functions with <code>@rdname</code>.</li>
 <li>Every exported function must have a <code>@examples</code> block.</li>
 <li>Internal helpers use <code>@keywords internal</code> (no <code>@export</code>).</li>
-<li>Never edit <code>man/</code> or <code>NAMESPACE</code> by hand – always regenerate with <code>devtools::document()</code>.</li>
+<li>Never edit <code>man/</code> or <code>NAMESPACE</code> by hand – always regenerate with <code><a href="https://devtools.r-lib.org/reference/document.html" class="external-link">devtools::document()</a></code>.</li>
 <li>Roxygen blocks must end with <code>@examples</code>.</li>
 </ul><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#' Short Title</span></span>
@@ -329,24 +329,24 @@ plot2.formula      – formula interface</code></pre>
 <h2 id="common-development-commands">Common Development Commands<a class="anchor" aria-label="anchor" href="#common-development-commands"></a></h2>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Document (regenerates man/ and NAMESPACE)</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">document</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/document.html" class="external-link">document</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Check package</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/check.html" class="external-link">check</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Run tests only</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">test</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Build and install locally</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install.html" class="external-link">install</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Build pkgdown site locally</span></span>
 <span><span class="fu">pkgdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">build_site</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Rebuild README from README.Rmd</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">build_readme</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/build_readme.html" class="external-link">build_readme</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <blockquote>
-<p><strong>Note</strong>: <code>man/</code> and <code>NAMESPACE</code> are auto-generated – commit them after running <code>devtools::document()</code>, but never edit them directly.</p>
+<p><strong>Note</strong>: <code>man/</code> and <code>NAMESPACE</code> are auto-generated – commit them after running <code><a href="https://devtools.r-lib.org/reference/document.html" class="external-link">devtools::document()</a></code>, but never edit them directly.</p>
 </blockquote>
 <hr></div>
 <div class="section level2">
@@ -354,7 +354,7 @@ plot2.formula      – formula interface</code></pre>
 <ol style="list-style-type: decimal"><li>Add type aliases/detection in <code>R/validate.R</code> inside <code>validate_type()</code>.</li>
 <li>Implement the geom layer in <code>R/plot2.R</code> (or a dedicated file like <code>R/back2back_plot.R</code> for complex types).</li>
 <li>Register any new NSE column names in <code><a href="https://rdrr.io/r/utils/globalVariables.html" class="external-link">globalVariables()</a></code> in <code>R/utils.R</code>.</li>
-<li>Add <code>@importFrom</code> tags and re-run <code>devtools::document()</code>.</li>
+<li>Add <code>@importFrom</code> tags and re-run <code><a href="https://devtools.r-lib.org/reference/document.html" class="external-link">devtools::document()</a></code>.</li>
 <li>Write tests in a per-topic file in <code>tests/testthat/</code> using the helpers in <code>helper-plot2.R</code>.</li>
 <li>Document the new type in the <code>@param type</code> block in <code>R/plot2.R</code>, update <code>vignettes/supported_types.Rmd</code> (section and table), and add it to <code>data-raw/plot_types_overview.R</code> (then re-run that script).</li>
 </ol><hr></div>
